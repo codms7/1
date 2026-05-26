@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LOCALINK JAPAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --blue-deep:#3674B5;
+  --blue-mid:#578FCA;
+  --cream:#F5F0CD;
+  --gold:#FADA7A;
+  --ink:#1C2B3A;
+  --blue-light:#EEF4FC;
+  --blue-pale:#D4E5F7;
+  --gold-dark:#D4A820;
+  --white:#FDFCF7;
+  --mid:#5A7091;
+  --border:#C5D9EF;
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--ink);
+  overflow-x:hidden;
+  line-height:1.8;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:999;
+  padding:16px 6%;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(253,252,247,0.94);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;font-weight:900;
+  letter-spacing:2px;color:var(--blue-deep);
+}
+.logo span{color:var(--gold-dark);}
+.nav-links{display:flex;gap:28px;align-items:center;}
+.nav-links a{
+  text-decoration:none;color:var(--mid);
+  font-size:0.8rem;letter-spacing:1px;
+  font-weight:500;transition:color .2s;
+}
+.nav-links a:hover{color:var(--blue-deep);}
+.nav-cta{
+  background:var(--blue-deep);color:#fff!important;
+  padding:8px 20px;border-radius:20px;
+  font-size:0.78rem!important;letter-spacing:1px!important;
+}
+.nav-cta:hover{background:var(--blue-mid)!important;}
+
+/* ── HERO: Map-based ── */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:stretch;
+  overflow:hidden;
+  background:var(--blue-deep);
+  padding-top:72px;
+}
+/* Fake map background */
+.hero-map-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgba(54,116,181,0.95) 0%, rgba(54,116,181,0.7) 100%);
+  z-index:0;
+}
+.map-grid{
+  position:absolute;inset:0;z-index:0;
+  opacity:0.12;
+  background-image:
+    linear-gradient(rgba(250,218,122,0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(250,218,122,0.5) 1px, transparent 1px);
+  background-size:52px 52px;
+}
+/* Map road lines */
+.map-road{
+  position:absolute;
+  background:rgba(250,218,122,0.2);
+  transform-origin:center;
+}
+.road-h1{width:100%;height:3px;top:28%;left:0;}
+.road-h2{width:100%;height:2px;top:55%;left:0;opacity:.6;}
+.road-h3{width:100%;height:2px;top:73%;left:0;opacity:.4;}
+.road-v1{height:100%;width:3px;left:22%;top:0;}
+.road-v2{height:100%;width:2px;left:50%;top:0;opacity:.5;}
+.road-v3{height:100%;width:2px;left:75%;top:0;opacity:.3;}
+.road-diag{
+  position:absolute;width:140%;height:3px;
+  background:rgba(250,218,122,0.15);
+  top:40%;left:-20%;
+  transform:rotate(-18deg);
+}
+/* Map pins */
+.map-pin{
+  position:absolute;
+  width:14px;height:14px;
+  border-radius:50%;
+  background:var(--gold);
+  border:2px solid rgba(255,255,255,0.8);
+  box-shadow:0 0 0 4px rgba(250,218,122,0.3);
+  animation:pingPulse 3s ease-in-out infinite;
+}
+.pin-1{top:28%;left:22%;animation-delay:.3s;}
+.pin-2{top:55%;left:50%;animation-delay:.9s;}
+.pin-3{top:30%;left:75%;animation-delay:1.5s;}
+.pin-4{top:70%;left:33%;animation-delay:2s;}
+.pin-5{top:44%;left:65%;animation-delay:.6s;}
+@keyframes pingPulse{
+  0%,100%{box-shadow:0 0 0 4px rgba(250,218,122,0.3);}
+  50%{box-shadow:0 0 0 10px rgba(250,218,122,0);}
+}
+
+/* Hero layout: 2 column */
+.hero-inner{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr 420px;
+  width:100%;align-items:center;
+  padding:80px 6%;
+  gap:60px;
+}
+.hero-content{}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(250,218,122,0.15);
+  border:1px solid rgba(250,218,122,0.4);
+  color:var(--gold);
+  font-size:.72rem;letter-spacing:3px;
+  padding:6px 16px;margin-bottom:36px;border-radius:20px;
+}
+.hero-badge::before{content:'📍';font-size:.85rem;}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.8rem,5.5vw,5rem);
+  font-weight:900;line-height:1.2;
+  color:#fff;margin-bottom:28px;
+}
+.hero-title .accent{color:var(--gold);}
+.hero-sub{
+  font-size:.95rem;color:rgba(255,255,255,.7);
+  margin-bottom:44px;line-height:2;
+}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-hero-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 32px;
+  background:var(--gold);color:var(--ink);
+  text-decoration:none;font-size:.85rem;letter-spacing:1px;
+  font-weight:700;border-radius:30px;transition:.3s;
+}
+.btn-hero-primary:hover{background:#f0c840;transform:translateY(-2px);}
+.btn-hero-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 32px;
+  border:1px solid rgba(255,255,255,.35);color:rgba(255,255,255,.85);
+  text-decoration:none;font-size:.85rem;letter-spacing:1px;
+  font-weight:500;border-radius:30px;transition:.3s;
+}
+.btn-hero-secondary:hover{border-color:rgba(255,255,255,.7);color:#fff;}
+
+/* Hero right: app mockup card */
+.hero-mockup{
+  background:rgba(253,252,247,0.08);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 40px 80px rgba(28,43,58,0.4);
+}
+.mockup-header{
+  background:var(--blue-deep);
+  padding:18px 22px 14px;
+  display:flex;align-items:center;gap:12px;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.mockup-search{
+  flex:1;background:rgba(255,255,255,0.12);
+  border:1px solid rgba(250,218,122,0.4);
+  border-radius:20px;padding:8px 16px;
+  color:rgba(255,255,255,.6);font-size:.8rem;
+  font-family:'Noto Sans JP',sans-serif;
+}
+.mockup-map-area{
+  height:200px;
+  background:linear-gradient(135deg,#2d5c8a 0%,#3674B5 50%,#4A7FC0 100%);
+  position:relative;overflow:hidden;
+}
+.mini-grid{
+  position:absolute;inset:0;opacity:0.2;
+  background-image:
+    linear-gradient(rgba(250,218,122,0.6) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(250,218,122,0.6) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+.mini-roads{position:absolute;inset:0;}
+.mini-road-h{position:absolute;width:100%;height:2px;background:rgba(250,218,122,0.3);}
+.mini-road-v{position:absolute;height:100%;width:2px;background:rgba(250,218,122,0.3);}
+.mini-pin{
+  position:absolute;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--gold);
+  border:2px solid white;
+  box-shadow:0 0 0 3px rgba(250,218,122,0.4);
+}
+.mock-label{
+  position:absolute;
+  font-size:.65rem;color:rgba(255,255,255,.7);
+  background:rgba(28,43,58,.5);
+  padding:2px 7px;border-radius:8px;
+  white-space:nowrap;
+}
+.mock-current{
+  position:absolute;
+  width:14px;height:14px;border-radius:50%;
+  background:#5CC8FF;border:2px solid white;
+  box-shadow:0 0 0 5px rgba(92,200,255,0.3);
+  top:50%;left:45%;transform:translate(-50%,-50%);
+}
+.mockup-content{padding:20px 22px;}
+.mock-section-title{
+  font-size:.68rem;letter-spacing:2px;color:var(--gold-dark);
+  font-weight:700;margin-bottom:14px;
+}
+.mock-card{
+  display:flex;gap:14px;align-items:center;
+  padding:12px 0;border-bottom:1px solid rgba(87,143,202,0.15);
+}
+.mock-card:last-child{border-bottom:none;}
+.mock-icon{
+  width:40px;height:40px;border-radius:10px;
+  background:var(--blue-light);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.mock-info{}
+.mock-name{font-size:.82rem;font-weight:700;color:var(--ink);line-height:1.3;}
+.mock-meta{font-size:.72rem;color:var(--mid);}
+.mock-dist{
+  margin-left:auto;font-size:.7rem;
+  color:var(--blue-mid);font-weight:600;
+  white-space:nowrap;
+}
+
+/* ── SECTION COMMONS ── */
+section{padding:110px 6%;}
+.s-label{
+  font-size:.68rem;letter-spacing:4px;color:var(--blue-mid);
+  margin-bottom:14px;font-weight:700;
+}
+.s-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3rem);font-weight:900;
+  line-height:1.25;color:var(--ink);margin-bottom:18px;
+}
+.s-desc{color:var(--mid);font-size:.93rem;margin-bottom:56px;line-height:2;}
+.divider{height:1px;background:var(--border);margin:0 6%;}
+
+/* ── STATS BAR ── */
+.stats-bar{
+  background:var(--blue-deep);
+  padding:32px 6%;
+  display:flex;justify-content:space-around;align-items:center;
+  flex-wrap:wrap;gap:24px;
+}
+.stat-item{text-align:center;}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;font-weight:900;color:var(--gold);
+  line-height:1;
+}
+.stat-label{
+  font-size:.72rem;color:rgba(255,255,255,.55);
+  letter-spacing:2px;margin-top:6px;
+}
+
+/* ── MAGAZINE GRID: journey cards ── */
+.magazine-section{background:var(--cream);}
+.mag-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  grid-template-rows:auto auto;
+  gap:3px;
+  border-radius:8px;overflow:hidden;
+  box-shadow:0 2px 30px rgba(54,116,181,0.08);
+}
+.mag-card{
+  position:relative;overflow:hidden;
+  background:var(--white);
+  cursor:pointer;
+  transition:.4s;
+}
+.mag-card:hover .mag-overlay{opacity:.85;}
+.mag-card:hover .mag-info{transform:translateY(0);}
+.mag-card-main{grid-row:1/3;}
+.mag-card-inner{
+  height:100%;min-height:440px;
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  position:relative;
+}
+.mag-img-placeholder{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:5rem;
+}
+.mag-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(28,43,58,.85) 0%,rgba(28,43,58,.1) 60%,transparent 100%);
+  transition:.4s;
+}
+.mag-info{
+  position:relative;z-index:2;
+  padding:32px 28px;
+  transform:translateY(6px);
+  transition:.3s;
+}
+.mag-region-tag{
+  display:inline-block;
+  background:var(--gold);color:var(--ink);
+  font-size:.65rem;letter-spacing:2px;font-weight:700;
+  padding:4px 12px;border-radius:12px;margin-bottom:12px;
+}
+.mag-info h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.7rem;font-weight:900;
+  color:#fff;line-height:1.3;margin-bottom:10px;
+}
+.mag-info p{
+  font-size:.83rem;color:rgba(255,255,255,.7);
+  line-height:1.8;
+}
+.mag-meta{
+  display:flex;align-items:center;gap:14px;
+  margin-top:14px;
+}
+.mag-meta-item{
+  display:flex;align-items:center;gap:5px;
+  font-size:.72rem;color:rgba(255,255,255,.55);
+}
+/* Small cards */
+.mag-card-sm .mag-card-inner{min-height:218px;}
+.mag-card-sm .mag-info h3{font-size:1.1rem;}
+.mag-card-sm .mag-img-placeholder{font-size:3rem;}
+
+/* ── MAP SECTION ── */
+.map-section{
+  background:var(--ink);
+  padding:110px 0;
+  position:relative;overflow:hidden;
+}
+.map-section-grid{
+  position:absolute;inset:0;opacity:.05;
+  background-image:
+    linear-gradient(rgba(250,218,122,.5) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(250,218,122,.5) 1px,transparent 1px);
+  background-size:52px 52px;
+}
+.map-section-content{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:80px;
+  padding:0 6%;
+}
+.map-section .s-label{color:var(--gold);}
+.map-section .s-title{color:#fff;}
+.map-section .s-desc{color:rgba(255,255,255,.5);margin-bottom:40px;}
+.map-features{display:flex;flex-direction:column;gap:2px;}
+.map-feat{
+  display:flex;align-items:flex-start;gap:18px;
+  padding:24px 28px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:4px;
+  transition:.3s;
+}
+.map-feat:hover{background:rgba(87,143,202,.08);border-color:rgba(87,143,202,.2);}
+.map-feat-icon{
+  width:44px;height:44px;border-radius:10px;
+  background:rgba(87,143,202,.15);
+  border:1px solid rgba(87,143,202,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+}
+.map-feat-body h4{
+  font-size:.92rem;font-weight:700;color:#fff;
+  margin-bottom:6px;
+}
+.map-feat-body p{font-size:.82rem;color:rgba(255,255,255,.45);line-height:1.8;}
+/* App UI Panel */
+.map-app-panel{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;overflow:hidden;
+  box-shadow:0 40px 80px rgba(0,0,0,.3);
+}
+.app-top-bar{
+  background:var(--blue-deep);
+  padding:16px 20px;
+  display:flex;align-items:center;gap:10px;
+}
+.app-search-field{
+  flex:1;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(250,218,122,0.35);
+  border-radius:16px;
+  padding:7px 14px;
+  color:rgba(255,255,255,.6);
+  font-size:.75rem;
+}
+.app-notif{
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;
+}
+.app-map-view{
+  height:240px;
+  background:linear-gradient(135deg,#233D55,#2D5480,#3674B5);
+  position:relative;overflow:hidden;
+}
+.app-map-grid{
+  position:absolute;inset:0;opacity:.15;
+  background-image:
+    linear-gradient(rgba(250,218,122,0.6) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(250,218,122,0.6) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+/* Roads in map */
+.app-road{position:absolute;background:rgba(250,218,122,0.2);}
+.app-road-h1{width:100%;height:3px;top:35%;}
+.app-road-h2{width:100%;height:2px;top:62%;opacity:.5;}
+.app-road-v1{height:100%;width:3px;left:30%;}
+.app-road-v2{height:100%;width:2px;left:68%;opacity:.5;}
+.app-cur-loc{
+  position:absolute;
+  width:14px;height:14px;border-radius:50%;
+  background:#4FC3F7;border:2px solid white;
+  box-shadow:0 0 0 6px rgba(79,195,247,0.25);
+  top:35%;left:30%;transform:translate(-50%,-50%);
+}
+.app-pin-gold{
+  position:absolute;
+  width:11px;height:11px;border-radius:50%;
+  background:var(--gold);border:2px solid white;
+  box-shadow:0 0 0 4px rgba(250,218,122,0.3);
+}
+.app-label{
+  position:absolute;
+  font-size:.6rem;color:rgba(255,255,255,.7);
+  background:rgba(28,43,58,.6);
+  backdrop-filter:blur(4px);
+  padding:2px 8px;border-radius:8px;
+  white-space:nowrap;
+  font-family:'Noto Sans JP',sans-serif;
+}
+.app-map-btns{
+  position:absolute;right:14px;bottom:14px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.app-map-btn{
+  width:34px;height:34px;border-radius:8px;
+  background:rgba(253,252,247,.12);
+  border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;cursor:pointer;
+}
+.app-list{padding:20px;}
+.app-section-lbl{
+  font-size:.62rem;letter-spacing:2px;color:var(--gold-dark);
+  font-weight:700;margin-bottom:14px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.app-section-lbl a{font-size:.65rem;color:var(--blue-mid);}
+.app-tour-cards{
+  display:flex;gap:12px;overflow-x:auto;padding-bottom:4px;
+}
+.app-tour-cards::-webkit-scrollbar{display:none;}
+.app-tour-card{
+  min-width:160px;
+  background:var(--blue-light);
+  border-radius:12px;overflow:hidden;
+  flex-shrink:0;
+}
+.app-tour-img{
+  height:90px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.2rem;
+  position:relative;overflow:hidden;
+}
+.app-tour-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 40%,rgba(28,43,58,.4));
+}
+.app-tour-info{padding:10px 12px;}
+.app-tour-info h5{font-size:.75rem;font-weight:700;color:var(--ink);line-height:1.3;}
+.app-tour-price{
+  font-size:.68rem;color:var(--blue-deep);
+  font-weight:700;margin-top:4px;
+}
+.app-tour-dist{font-size:.65rem;color:var(--mid);margin-top:2px;}
+.app-bottom-bar{
+  background:var(--white);
+  border-top:1px solid var(--border);
+  padding:14px 20px;
+  display:flex;justify-content:space-around;
+}
+.app-tab{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  font-size:.6rem;color:var(--mid);cursor:pointer;
+}
+.app-tab.active{color:var(--blue-deep);}
+.app-tab-icon{font-size:1.1rem;}
+
+/* ── PROBLEM ── */
+.problem-section{background:var(--white);}
+.problem-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:3px;
+}
+.problem-card{
+  padding:38px 28px;
+  background:var(--blue-light);
+  transition:.3s;cursor:default;
+  border-radius:4px;
+  position:relative;
+  overflow:hidden;
+}
+.problem-card::after{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:3px;
+  background:var(--gold);
+  transform:scaleX(0);transform-origin:left;
+  transition:.4s ease;
+}
+.problem-card:hover::after{transform:scaleX(1);}
+.problem-card:hover{background:var(--blue-pale);}
+.p-num{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;font-weight:900;
+  color:var(--border);line-height:1;
+  margin-bottom:22px;
+}
+.p-icon{font-size:1.8rem;margin-bottom:16px;}
+.problem-card h3{
+  font-size:.95rem;font-weight:700;
+  margin-bottom:12px;line-height:1.6;color:var(--ink);
+}
+.problem-card p{color:var(--mid);font-size:.85rem;line-height:1.9;}
+
+/* ── REGION ── */
+.region-section{background:var(--cream);}
+.region-section .s-label{color:var(--blue-mid);}
+.region-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:3px;
+  border-radius:8px;overflow:hidden;
+}
+.region-card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:6px;overflow:hidden;
+  transition:.3s;cursor:pointer;
+}
+.region-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(54,116,181,.12);}
+.region-header{
+  height:190px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.5rem;
+  position:relative;overflow:hidden;
+}
+.region-header::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 40%,rgba(28,43,58,.5));
+}
+.region-body{padding:26px 26px 30px;}
+.region-body h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;font-weight:900;
+  color:var(--ink);margin-bottom:10px;
+}
+.region-body p{
+  color:var(--mid);font-size:.83rem;
+  line-height:1.9;margin-bottom:18px;
+}
+.region-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{
+  font-size:.7rem;letter-spacing:.5px;
+  padding:4px 12px;border-radius:12px;
+  background:rgba(54,116,181,.1);
+  color:var(--blue-deep);
+  border:1px solid rgba(54,116,181,.2);
+}
+
+/* ── FEATURES ── */
+.features-section{background:var(--blue-deep);}
+.features-section .s-label{color:var(--gold);}
+.features-section .s-title{color:#fff;}
+.features-section .s-desc{color:rgba(255,255,255,.5);}
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:3px;
+}
+.feature-card{
+  padding:36px 30px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:4px;
+  transition:.3s;
+}
+.feature-card:hover{
+  background:rgba(255,255,255,.09);
+  border-color:rgba(250,218,122,.25);
+}
+.f-icon{font-size:1.5rem;margin-bottom:16px;display:block;}
+.feature-card h3{
+  font-size:.93rem;font-weight:700;
+  margin-bottom:12px;line-height:1.6;color:#fff;
+}
+.feature-card p{color:rgba(255,255,255,.45);font-size:.83rem;line-height:1.9;}
+
+/* ── JOURNEY BEFORE/AFTER ── */
+.journey-section{background:var(--white);}
+.journey-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:3px;
+}
+.journey-card{
+  padding:36px 24px;
+  background:var(--blue-light);
+  border-radius:4px;
+  position:relative;
+  overflow:hidden;
+}
+.journey-card.after{background:var(--blue-deep);}
+.j-label{
+  font-size:.65rem;letter-spacing:3px;
+  margin-bottom:14px;font-weight:700;
+  color:var(--mid);
+}
+.journey-card.after .j-label{color:var(--gold);}
+.j-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.8rem;font-weight:900;
+  color:var(--border);line-height:1;
+  margin-bottom:16px;
+}
+.journey-card.after .j-num{color:rgba(250,218,122,.25);}
+.journey-card h3{
+  font-size:.92rem;font-weight:700;
+  margin-bottom:10px;line-height:1.6;color:var(--ink);
+}
+.journey-card.after h3{color:#fff;}
+.journey-card p{color:var(--mid);font-size:.82rem;line-height:1.9;}
+.journey-card.after p{color:rgba(255,255,255,.45);}
+
+/* ── GOODS ── */
+.goods-section{background:var(--cream);}
+.goods-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+}
+.goods-label{
+  display:inline-block;
+  background:var(--gold);
+  color:var(--ink);
+  font-size:.68rem;letter-spacing:3px;font-weight:700;
+  padding:5px 16px;margin-bottom:28px;
+  border-radius:12px;
+}
+.goods-text p{
+  color:var(--mid);font-size:.9rem;
+  line-height:2;margin-bottom:32px;
+}
+.goods-items{display:flex;flex-direction:column;gap:3px;}
+.goods-item{
+  display:flex;align-items:center;gap:16px;
+  padding:16px 20px;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:8px;
+  transition:.25s;
+}
+.goods-item:hover{
+  background:var(--blue-light);
+  border-color:var(--blue-mid);
+  transform:translateX(4px);
+}
+.g-icon{font-size:1.3rem;width:40px;text-align:center;flex-shrink:0;}
+.goods-item span{font-size:.86rem;font-weight:600;color:var(--ink);}
+.goods-item small{font-size:.75rem;color:var(--mid);margin-left:auto;}
+.btn-goods{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:28px;
+  padding:12px 30px;
+  background:var(--blue-deep);color:#fff;
+  text-decoration:none;
+  font-size:.82rem;letter-spacing:1px;font-weight:700;
+  border-radius:24px;transition:.3s;
+}
+.btn-goods:hover{background:var(--blue-mid);}
+/* Goods visual panel */
+.goods-panel{
+  background:var(--blue-deep);
+  border-radius:16px;padding:48px 40px;
+  display:flex;flex-direction:column;gap:18px;
+  box-shadow:0 30px 60px rgba(54,116,181,.2);
+}
+.goods-panel-title{
+  font-family:'Playfair Display',serif;
+  font-size:.9rem;color:rgba(255,255,255,.35);
+  letter-spacing:2px;margin-bottom:6px;
+}
+.goods-hero-img{
+  height:130px;
+  background:rgba(250,218,122,.1);
+  border:1px solid rgba(250,218,122,.2);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;
+}
+.goods-sub-row{display:flex;gap:12px;}
+.goods-sub-item{
+  flex:1;height:78px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;
+}
+.goods-divider{height:1px;background:linear-gradient(90deg,var(--gold),transparent);}
+.goods-footer-text{
+  font-size:.72rem;letter-spacing:2px;
+  color:rgba(255,255,255,.2);
+}
+
+/* ── CTA ── */
+.cta-section{
+  background:var(--blue-deep);
+  padding:140px 6%;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-pattern{
+  position:absolute;inset:0;opacity:.06;
+  background-image:repeating-linear-gradient(
+    0deg,transparent,transparent 51px,
+    rgba(250,218,122,.3) 51px,rgba(250,218,122,.3) 52px),
+    repeating-linear-gradient(
+    90deg,transparent,transparent 51px,
+    rgba(250,218,122,.3) 51px,rgba(250,218,122,.3) 52px);
+}
+.cta-content{position:relative;z-index:2;}
+.cta-badge{
+  display:inline-block;
+  border:1px solid rgba(250,218,122,.4);
+  color:var(--gold);
+  font-size:.7rem;letter-spacing:3px;
+  padding:6px 20px;margin-bottom:36px;border-radius:20px;
+}
+.cta-content h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.4rem,5vw,4rem);
+  font-weight:900;color:#fff;
+  line-height:1.3;margin-bottom:22px;
+}
+.cta-content h2 span{color:var(--gold);}
+.cta-content p{
+  color:rgba(255,255,255,.5);font-size:.93rem;
+  margin-bottom:48px;line-height:2;
+}
+.cta-btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+.btn-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:15px 40px;
+  background:var(--gold);color:var(--ink);
+  text-decoration:none;font-size:.85rem;
+  letter-spacing:1px;font-weight:700;
+  border-radius:30px;transition:.3s;
+}
+.btn-cta:hover{background:#f0c840;transform:translateY(-2px);}
+.btn-cta-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:15px 40px;
+  border:1px solid rgba(255,255,255,.25);
+  color:rgba(255,255,255,.7);
+  text-decoration:none;font-size:.85rem;
+  letter-spacing:1px;font-weight:500;
+  border-radius:30px;transition:.3s;
+}
+.btn-cta-ghost:hover{border-color:rgba(255,255,255,.6);color:#fff;}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);
+  padding:48px 6%;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:20px;
+  border-top:1px solid rgba(255,255,255,.06);
+}
+.footer-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:900;
+  letter-spacing:2px;color:rgba(255,255,255,.4);
+}
+.footer-logo span{color:var(--gold-dark);}
+.footer-copy{
+  font-size:.75rem;color:rgba(255,255,255,.2);
+  letter-spacing:.5px;line-height:1.9;
+}
+
+/* ── REVEAL ── */
+.reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .hero-inner{grid-template-columns:1fr;padding-bottom:60px;}
+  .hero-mockup{max-width:420px;}
+  .problem-grid{grid-template-columns:repeat(2,1fr);}
+  .feature-grid{grid-template-columns:repeat(2,1fr);}
+  .region-grid{grid-template-columns:1fr 1fr;}
+  .journey-grid{grid-template-columns:repeat(2,1fr);}
+  .goods-inner{gap:48px;}
+  .map-section-content{grid-template-columns:1fr;gap:48px;}
+  .mag-grid{grid-template-columns:1fr;}
+  .mag-card-main{grid-row:auto;}
+}
+@media(max-width:768px){
+  nav{padding:14px 5%;}
+  .nav-links{display:none;}
+  section{padding:80px 5%;}
+  .hero-inner{padding:60px 5%;}
+  .problem-grid,.feature-grid,.value-grid,
+  .region-grid,.journey-grid,.goods-inner{grid-template-columns:1fr;}
+  footer{flex-direction:column;text-align:center;}
+  .stats-bar{padding:28px 5%;justify-content:center;gap:40px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">LOCALINK<span>.</span>JP</div>
+  <div class="nav-links">
+    <a href="#problem">問題</a>
+    <a href="#map">マップ機能</a>
+    <a href="#region">地域</a>
+    <a href="#features">機能</a>
+    <a href="#goods">グッズ</a>
+    <a href="#cta" class="nav-cta">旅行を始める</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-map-bg"></div>
+  <div class="map-grid"></div>
+  <!-- Roads -->
+  <div class="map-road road-h1"></div>
+  <div class="map-road road-h2"></div>
+  <div class="map-road road-h3"></div>
+  <div class="map-road road-v1"></div>
+  <div class="map-road road-v2"></div>
+  <div class="map-road road-v3"></div>
+  <div class="map-road road-diag"></div>
+  <!-- Pins -->
+  <div class="map-pin pin-1"></div>
+  <div class="map-pin pin-2"></div>
+  <div class="map-pin pin-3"></div>
+  <div class="map-pin pin-4"></div>
+  <div class="map-pin pin-5"></div>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">KOREAN LOCAL TRAVEL PLATFORM</div>
+      <h1 class="hero-title">
+        韓国の地方旅行を、<br>
+        <span class="accent">もっと自由に。</span>
+      </h1>
+      <p class="hero-sub">
+        地図・交通・ローカル情報を日本語でひとつに。<br>
+        "迷う不安" を "楽しさ" に変える、ローカル旅行プラットフォーム。
+      </p>
+      <div class="hero-btns">
+        <a href="#cta" class="btn-hero-primary">🗺️ 旅行を始める</a>
+        <a href="#region" class="btn-hero-secondary">地域を見る</a>
+      </div>
+    </div>
+
+    <!-- App Mockup -->
+    <div class="hero-mockup">
+      <div class="mockup-header">
+        <div class="mockup-search">目的地を探索</div>
+        <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:.9rem;">🔔</div>
+      </div>
+      <div class="mockup-map-area">
+        <div class="mini-grid"></div>
+        <div class="mini-road-h" style="top:40%;"></div>
+        <div class="mini-road-h" style="top:65%;opacity:.5;"></div>
+        <div class="mini-road-v" style="left:35%;"></div>
+        <div class="mini-road-v" style="left:65%;opacity:.5;"></div>
+        <div class="mock-current"></div>
+        <div class="mini-pin" style="top:28%;left:55%;"></div>
+        <div class="mini-pin" style="top:62%;left:72%;background:#FF8C66;"></div>
+        <div class="mini-pin" style="top:48%;left:20%;"></div>
+        <div class="mock-label" style="top:22%;left:57%;">🎬 ロケ地</div>
+        <div class="mock-label" style="top:56%;left:53%;">🍜 グルメ</div>
+        <div class="mock-label" style="top:42%;left:0%;display:none;"></div>
+        <div style="position:absolute;bottom:12px;left:14px;background:rgba(28,43,58,.7);backdrop-filter:blur(4px);border-radius:8px;padding:6px 12px;font-size:.68rem;color:rgba(255,255,255,.7);">現在地周辺</div>
+        <div style="position:absolute;bottom:12px;right:14px;background:rgba(250,218,122,.15);border:1px solid rgba(250,218,122,.3);border-radius:8px;padding:6px 12px;font-size:.68rem;color:var(--gold);">地図で表示</div>
+      </div>
+      <div class="mockup-content">
+        <div class="mock-section-title">あなたへのおすすめ</div>
+        <div class="mock-card">
+          <div class="mock-icon">🎬</div>
+          <div class="mock-info">
+            <div class="mock-name">ドラマロケ地ツアー</div>
+            <div class="mock-meta">自動車ツアー · ★ 4.8 (32)</div>
+          </div>
+          <div class="mock-dist">40km</div>
+        </div>
+        <div class="mock-card">
+          <div class="mock-icon">🍜</div>
+          <div class="mock-info">
+            <div class="mock-name">感性カフェ街歩き</div>
+            <div class="mock-meta">ウォーキング · ★ 4.6 (18)</div>
+          </div>
+          <div class="mock-dist">1.2km</div>
+        </div>
+        <div class="mock-card">
+          <div class="mock-icon">🏔️</div>
+          <div class="mock-info">
+            <div class="mock-name">江原道トレッキング</div>
+            <div class="mock-meta">ツアー · ★ 4.9 (55)</div>
+          </div>
+          <div class="mock-dist">88km</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">15+</div>
+    <div class="stat-label">対応地域</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">3,200+</div>
+    <div class="stat-label">スポット掲載</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">98%</div>
+    <div class="stat-label">日本語対応率</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">4.9★</div>
+    <div class="stat-label">ユーザー評価</div>
+  </div>
+</div>
+
+<!-- MAGAZINE GRID -->
+<section class="magazine-section" id="discover">
+  <p class="s-label reveal">DISCOVER</p>
+  <h2 class="s-title reveal">旅のストーリーを<em style="font-style:italic;color:var(--blue-mid)">見つけよう</em></h2>
+  <p class="s-desc reveal">韓国ローカルの本当の魅力を、マガジンスタイルで発信</p>
+  <div class="mag-grid">
+    <!-- Main card -->
+    <div class="mag-card mag-card-main reveal">
+      <div class="mag-card-inner">
+        <div class="mag-img-placeholder" style="background:linear-gradient(135deg,#2d5c8a,#3674B5,#578FCA);">🌊</div>
+        <div class="mag-overlay"></div>
+        <div class="mag-info">
+          <div class="mag-region-tag">済州島</div>
+          <h3>碧い海と火山の島、<br>済州で見つけたローカルの時間</h3>
+          <p>観光客が知らない隠れ家カフェ、オルレコース、そして星空の絶景。</p>
+          <div class="mag-meta">
+            <span class="mag-meta-item">🗺️ 2泊3日コース</span>
+            <span class="mag-meta-item">🇯🇵 日本語完全対応</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Small cards -->
+    <div class="mag-card mag-card-sm reveal">
+      <div class="mag-card-inner">
+        <div class="mag-img-placeholder" style="background:linear-gradient(135deg,#1a3a5c,#2D5480);">🎬</div>
+        <div class="mag-overlay"></div>
+        <div class="mag-info">
+          <div class="mag-region-tag">ソウル・仁寺洞</div>
+          <h3>Kドラマ聖地で主人公になる</h3>
+          <div class="mag-meta">
+            <span class="mag-meta-item">📍 ロケ地ツアー</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mag-card mag-card-sm reveal">
+      <div class="mag-card-inner">
+        <div class="mag-img-placeholder" style="background:linear-gradient(135deg,#1a3020,#2a5038);">☕</div>
+        <div class="mag-overlay"></div>
+        <div class="mag-info">
+          <div class="mag-region-tag">大田・感性カフェ</div>
+          <h3>聖心堂のパンと隠れ家カフェ巡り</h3>
+          <div class="mag-meta">
+            <span class="mag-meta-item">🍞 グルメ特集</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROBLEM -->
+<section class="problem-section" id="problem">
+  <p class="s-label reveal">PROBLEMS</p>
+  <h2 class="s-title reveal">こんな経験、ありませんか？</h2>
+  <p class="s-desc reveal">日本人旅行者が韓国地方旅行で実際に感じる不便を、すべて解決します。</p>
+  <div class="problem-grid">
+    <div class="problem-card reveal">
+      <div class="p-num">01</div>
+      <div class="p-icon">🗺️</div>
+      <h3>Googleマップだけでは不安</h3>
+      <p>地方ではバスや交通情報が正確ではなく、移動に困ることがあります。</p>
+    </div>
+    <div class="problem-card reveal">
+      <div class="p-num">02</div>
+      <div class="p-icon">🇯🇵</div>
+      <h3>日本語案内が少ない</h3>
+      <p>観光地・メニュー・チケット案内などが韓国語のみの場合が多くあります。</p>
+    </div>
+    <div class="problem-card reveal">
+      <div class="p-num">03</div>
+      <div class="p-icon">📱</div>
+      <h3>情報がバラバラ</h3>
+      <p>SNS・ブログ・地図アプリを行き来しながら情報収集する必要があります。</p>
+    </div>
+    <div class="problem-card reveal">
+      <div class="p-num">04</div>
+      <div class="p-icon">⚡</div>
+      <h3>現地で突然困る</h3>
+      <p>営業時間変更や現場情報の違いで不安になるケースもあります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section class="map-section" id="map">
+  <div class="map-section-grid"></div>
+  <div class="map-section-content">
+    <div>
+      <p class="s-label reveal">MAP-BASED UI</p>
+      <h2 class="s-title reveal">地図でつながる、<br>ローカル体験</h2>
+      <p class="s-desc reveal">現在地から周辺スポットまで、日本語でリアルタイムナビゲーション。迷わない旅を実現します。</p>
+      <div class="map-features">
+        <div class="map-feat reveal">
+          <div class="map-feat-icon">🚌</div>
+          <div class="map-feat-body">
+            <h4>リアルタイム交通情報</h4>
+            <p>バス・地下鉄・観光ルートをリアルタイムで日本語表示。</p>
+          </div>
+        </div>
+        <div class="map-feat reveal">
+          <div class="map-feat-icon">📍</div>
+          <div class="map-feat-body">
+            <h4>ピンでスポット発見</h4>
+            <p>現在地周辺のローカルスポットをマップ上でひと目に確認。</p>
+          </div>
+        </div>
+        <div class="map-feat reveal">
+          <div class="map-feat-icon">🎬</div>
+          <div class="map-feat-body">
+            <h4>コンテンツ連携マップ</h4>
+            <p>ドラマ・映画ロケ地をマップ上に表示。聖地巡礼をサポート。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- App Panel -->
+    <div class="map-app-panel reveal">
+      <div class="app-top-bar">
+        <div style="color:rgba(255,255,255,.5);font-size:.75rem;">≡</div>
+        <div class="app-search-field">目的地を探索</div>
+        <div class="app-notif">🔔</div>
+      </div>
+      <div class="app-map-view">
+        <div class="app-map-grid"></div>
+        <div class="app-road app-road-h1"></div>
+        <div class="app-road app-road-h2"></div>
+        <div class="app-road app-road-v1"></div>
+        <div class="app-road app-road-v2"></div>
+        <div class="app-cur-loc"></div>
+        <div class="app-pin-gold" style="top:28%;left:60%;"></div>
+        <div class="app-pin-gold" style="top:70%;left:78%;background:#FF8C66;border-color:#fff;"></div>
+        <div class="app-pin-gold" style="top:55%;left:20%;"></div>
+        <div class="app-label" style="top:22%;left:62%;">🎬 ロケ地</div>
+        <div class="app-label" style="top:64%;left:45%;">🍜 グルメ</div>
+        <div class="app-label" style="top:48%;left:2%;">🏛️ 観光</div>
+        <div class="app-map-btns">
+          <div class="app-map-btn">＋</div>
+          <div class="app-map-btn">－</div>
+          <div class="app-map-btn">◎</div>
+        </div>
+        <div style="position:absolute;bottom:14px;left:14px;background:rgba(28,43,58,.75);backdrop-filter:blur(6px);border-radius:8px;padding:6px 14px;font-size:.68rem;color:rgba(255,255,255,.7);">現在地周辺 <span style="color:var(--gold);">地図で表示 →</span></div>
+      </div>
+      <div class="app-list">
+        <div class="app-section-lbl">
+          <span>あなたへ</span>
+          <a href="#">もっと見る</a>
+        </div>
+        <div class="app-tour-cards">
+          <div class="app-tour-card">
+            <div class="app-tour-img" style="background:linear-gradient(135deg,#2d5c8a,#578FCA);">🎬</div>
+            <div class="app-tour-info">
+              <h5>ソウル Highlights ツアー</h5>
+              <div class="app-tour-price">₩12,000</div>
+              <div class="app-tour-dist">📍 40km · 53分</div>
+            </div>
+          </div>
+          <div class="app-tour-card">
+            <div class="app-tour-img" style="background:linear-gradient(135deg,#2a4a2a,#3a6a3a);">🍜</div>
+            <div class="app-tour-info">
+              <h5>大田 感性カフェウォーク</h5>
+              <div class="app-tour-price">₩8,500</div>
+              <div class="app-tour-dist">📍 1.2km · 45分</div>
+            </div>
+          </div>
+          <div class="app-tour-card">
+            <div class="app-tour-img" style="background:linear-gradient(135deg,#1a2a4a,#2D5480);">🏔️</div>
+            <div class="app-tour-info">
+              <h5>江原道 トレッキング</h5>
+              <div class="app-tour-price">₩24,000</div>
+              <div class="app-tour-dist">📍 88km · 3h</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:14px;" class="app-section-lbl">エディターズ・チョイス</div>
+      </div>
+      <div class="app-bottom-bar">
+        <div class="app-tab active">
+          <div class="app-tab-icon">🧭</div>
+          <span>探索</span>
+        </div>
+        <div class="app-tab">
+          <div class="app-tab-icon">🌍</div>
+          <span>マップ</span>
+        </div>
+        <div class="app-tab">
+          <div class="app-tab-icon">📋</div>
+          <span>ツアー</span>
+        </div>
+        <div class="app-tab">
+          <div class="app-tab-icon">🎁</div>
+          <span>グッズ</span>
+        </div>
+        <div class="app-tab">
+          <div class="app-tab-icon">☰</div>
+          <span>メニュー</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGION -->
+<section class="region-section" id="region">
+  <p class="s-label reveal">DESTINATIONS</p>
+  <h2 class="s-title reveal">地域から探す</h2>
+  <p class="s-desc reveal">韓国ローカルの魅力をもっと深く。ソウル以外の本物の韓国を発見しましょう。</p>
+  <div class="region-grid">
+    <div class="region-card reveal">
+      <div class="region-header" style="background:linear-gradient(135deg,#1a3a5c,#2D5480);">🏔️</div>
+      <div class="region-body">
+        <h3>江原道</h3>
+        <p>雄大な山岳地帯と美しい東海岸が広がる自然の楽園。人気ドラマのロケ地としても注目です。</p>
+        <div class="region-tags">
+          <span class="tag">海・サーフィン</span>
+          <span class="tag">ドラマロケ地</span>
+          <span class="tag">トレッキング</span>
+        </div>
+      </div>
+    </div>
+    <div class="region-card reveal">
+      <div class="region-header" style="background:linear-gradient(135deg,#2a1a0a,#3a2a1a);">☕</div>
+      <div class="region-body">
+        <h3>大田</h3>
+        <p>聖心堂のパンで有名なローカル感性の街。隠れ家カフェやユニークなグルメが豊富です。</p>
+        <div class="region-tags">
+          <span class="tag">聖心堂</span>
+          <span class="tag">ローカルグルメ</span>
+          <span class="tag">感性カフェ</span>
+        </div>
+      </div>
+    </div>
+    <div class="region-card reveal">
+      <div class="region-header" style="background:linear-gradient(135deg,#0a2a3a,#1a4a6a);">🌊</div>
+      <div class="region-body">
+        <h3>済州島</h3>
+        <p>韓国のハワイと称される絶景の離島。独自の文化と豊かな自然でヒーリング体験ができます。</p>
+        <div class="region-tags">
+          <span class="tag">自然・ヒーリング</span>
+          <span class="tag">Kドラマ</span>
+          <span class="tag">オルレ巡り</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <p class="s-label reveal">FEATURES</p>
+  <h2 class="s-title reveal">主な機能</h2>
+  <p class="s-desc reveal">日本人旅行者のためだけに設計されたローカル旅行サービス</p>
+  <div class="feature-grid">
+    <div class="feature-card reveal">
+      <span class="f-icon">🚌</span>
+      <h3>リアルタイム交通情報</h3>
+      <p>バス・地下鉄・観光地移動ルートをリアルタイムで提供。迷子になる不安を解消します。</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="f-icon">🎬</span>
+      <h3>ドラマ聖地巡礼</h3>
+      <p>Kドラマ・映画ロケ地をテーマ別に紹介。お気に入りの作品の世界に飛び込めます。</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="f-icon">🍜</span>
+      <h3>日本語グルメガイド</h3>
+      <p>ローカル人気店・感性カフェを日本語で丁寧に案内。注文に困ることもありません。</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="f-icon">🎉</span>
+      <h3>地域イベント情報</h3>
+      <p>地方祭りや期間限定イベントをリアルタイムで表示。旅行をさらに特別な体験に。</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="f-icon">🗺️</span>
+      <h3>ローカル旅行コース</h3>
+      <p>一人旅でも安心なおすすめルートを提供。プロが設計した最適なコースを体験できます。</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="f-icon">🎁</span>
+      <h3>クーポン＆グッズ</h3>
+      <p>地域限定クーポンや旅行グッズを体験。思い出に残るローカル土産も見つかります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey-section">
+  <p class="s-label reveal">BEFORE & AFTER</p>
+  <h2 class="s-title reveal">旅行はこう変わります</h2>
+  <p class="s-desc reveal">"不安な旅行" から "自由な旅行" へ</p>
+  <div class="journey-grid">
+    <div class="journey-card reveal">
+      <div class="j-label">BEFORE</div>
+      <div class="j-num">01</div>
+      <h3>情報探しに苦労</h3>
+      <p>SNS・ブログ・地図アプリを何度も往復。情報の信頼性も不安でした。</p>
+    </div>
+    <div class="journey-card reveal">
+      <div class="j-label">BEFORE</div>
+      <div class="j-num">02</div>
+      <h3>言語の壁で迷う</h3>
+      <p>韓国語のみの案内や看板で、目的地に辿り着けないことも。</p>
+    </div>
+    <div class="journey-card after reveal">
+      <div class="j-label">AFTER</div>
+      <div class="j-num">03</div>
+      <h3>日本語で一括確認</h3>
+      <p>日本語で交通・観光情報をすぐ確認。情報収集の手間がゼロに。</p>
+    </div>
+    <div class="journey-card after reveal">
+      <div class="j-label">AFTER</div>
+      <div class="j-num">04</div>
+      <h3>旅行をもっと楽しむ</h3>
+      <p>地方ならではの体験を安心して満喫。より多くの時間を楽しみに使えます。</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GOODS -->
+<section class="goods-section" id="goods">
+  <div class="goods-inner">
+    <div class="goods-text">
+      <div class="goods-label">EXCLUSIVE GOODS</div>
+      <h2 class="s-title reveal">旅行をもっと<br>特別に。</h2>
+      <p class="reveal">地域限定クーポン、NFCキーリング、ローカルステッカーなど、"持ち帰れる韓国地方旅行" を提供します。</p>
+      <div class="goods-items">
+        <div class="goods-item reveal">
+          <div class="g-icon">🏷️</div>
+          <span>地域限定クーポン</span>
+          <small>各地域対応</small>
+        </div>
+        <div class="goods-item reveal">
+          <div class="g-icon">🔑</div>
+          <span>NFCキーリング</span>
+          <small>限定デザイン</small>
+        </div>
+        <div class="goods-item reveal">
+          <div class="g-icon">🌟</div>
+          <span>ローカルステッカー</span>
+          <small>コレクション</small>
+        </div>
+        <div class="goods-item reveal">
+          <div class="g-icon">📓</div>
+          <span>旅行ノート</span>
+          <small>フォトジャーナル</small>
+        </div>
+      </div>
+      <a href="#" class="btn-goods reveal">グッズを見る →</a>
+    </div>
+    <div class="goods-panel reveal">
+      <div class="goods-panel-title">LOCALINK GOODS</div>
+      <div class="goods-hero-img">🎁</div>
+      <div class="goods-sub-row">
+        <div class="goods-sub-item">🔑</div>
+        <div class="goods-sub-item">🌟</div>
+        <div class="goods-sub-item">📓</div>
+      </div>
+      <div class="goods-divider"></div>
+      <div class="goods-footer-text">REGION LIMITED COLLECTION 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-pattern"></div>
+  <div class="cta-content">
+    <div class="cta-badge">LOCALINK JAPAN</div>
+    <h2>次の韓国旅行は、<br><span>迷わない。</span></h2>
+    <p>LOCALINKと一緒に、韓国ローカル旅行をもっと自由に。<br>日本語で、安心して、深く。</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-cta">🗺️ 今すぐ始める</a>
+      <a href="#region" class="btn-cta-ghost">地域を見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">LOCALINK<span>.</span>JP</div>
+  <div class="footer-copy">
+    © 2026 LOCALINK JAPAN — 韓国地方旅行のための日本語観光プラットフォーム
+  </div>
+</footer>
+
+<script>
+const revealItems = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.08});
+revealItems.forEach((el,i)=>{
+  el.style.transitionDelay = `${(i%4)*0.1}s`;
+  io.observe(el);
+});
+</script>
+</body>
+</html>
